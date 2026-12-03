@@ -2,9 +2,11 @@ version: v2
 lint:
   use:
     - STANDARD
+  except:
+    - PACKAGE_DIRECTORY_MATCH
+    - PACKAGE_VERSION_SUFFIX
 breaking:
   use:
     - FILE
 modules:
-  - path: desktop
-  - path: web
+  - path: .
