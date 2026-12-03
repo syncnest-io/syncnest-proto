@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package syncnest.desktop.drive.v1;
 
-// Folder is the shared representation of a folder in a drive.
+// Folder is the desktop representation of a folder in a drive.
 message Folder {
   // Unique folder ID.
   string id = 1;

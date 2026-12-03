@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-// SyncNest public API version 1.
+// SyncNest desktop API version 1.
 
 package syncnest.v1;
 

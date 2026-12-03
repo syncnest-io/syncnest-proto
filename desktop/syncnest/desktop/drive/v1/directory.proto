@@ -4,7 +4,7 @@ package syncnest.desktop.drive.v1;
 
 import "syncnest/desktop/drive/v1/model.proto";
 
-// DirectoryService provides folder-related operations.
+// DirectoryService provides folder-related operations to desktop clients.
 service DirectoryService {
   // ListFolders returns the folders directly under a parent folder.
   rpc ListFolders(ListFoldersRequest) returns (ListFoldersResponse);

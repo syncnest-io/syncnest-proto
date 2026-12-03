@@ -6,4 +6,5 @@ breaking:
   use:
     - FILE
 modules:
-  - path: .
+  - path: desktop
+  - path: web

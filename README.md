@@ -5,8 +5,8 @@ Consumer repositories include it as a Git submodule and generate their own
 language bindings.
 
 ```text
-syncnest/v1/                         Existing SyncNest public APIs
-syncnest/desktop/drive/v1/           Desktop drive APIs
+desktop/                    Desktop client protocols
+web/                        Web administration protocols
 ```
 
 Validate schema changes with:
