@@ -45,6 +45,14 @@ message UploadFileMetadata {
   string media_type = 5;
   google.protobuf.Timestamp modified_at = 6;
   string folder_id = 7;
+  // Zero creates a new entry. A non-zero value updates the existing entry
+  // only when its current revision still matches this value.
+  uint64 expected_revision = 8;
+  // Required with expected_revision so delete-and-recreate cannot be mistaken
+  // for an update of the original entry.
+  string expected_entry_id = 9;
+  // SHA-256 recorded at the same synchronization baseline.
+  string expected_content_hash = 10;
 }
 
 message UploadFileResponse {
@@ -60,6 +68,10 @@ message DriveEntry {
   uint64 revision = 6;
   google.protobuf.Timestamp modified_at = 7;
   string folder_id = 8;
+  // Lowercase hexadecimal SHA-256 digest. Empty for directories.
+  string content_hash = 9;
+  // "file" or "directory".
+  string kind = 10;
 }
 
 message AddFolderRequest {
