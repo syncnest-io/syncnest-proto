@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package syncnest.desktop.v1.drive;
+package syncnest.desktop.v1;
 
-import "desktop/v1/drive/model.proto";
+import "desktop/v1/model.proto";
 
 // DirectoryService provides folder-related operations to desktop clients.
 service DirectoryService {

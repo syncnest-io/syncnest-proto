@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package syncnest.desktop.v1.auth;
+package syncnest.desktop.v1;
 
 import "google/protobuf/timestamp.proto";
 

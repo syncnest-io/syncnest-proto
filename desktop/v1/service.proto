@@ -1,13 +1,17 @@
 syntax = "proto3";
 
-package syncnest.desktop.v1.drive;
+package syncnest.desktop.v1;
 
+import "desktop/v1/model.proto";
 import "google/protobuf/timestamp.proto";
 
 // DesktopService is the drive API consumed by SyncNest desktop clients.
 service DesktopService {
   rpc Ping(PingRequest) returns (PingResponse);
   rpc AddFolder(AddFolderRequest) returns (AddFolderResponse);
+  rpc AddDirectory(AddDirectoryRequest) returns (AddDirectoryResponse);
+  rpc ListDirectory(ListDirectoryRequest) returns (ListDirectoryResponse);
+  rpc DeleteFolder(DeleteFolderRequest) returns (DeleteFolderResponse);
   rpc UploadFile(stream UploadFileRequest) returns (UploadFileResponse);
 }
 
@@ -40,6 +44,7 @@ message UploadFileMetadata {
   string content_hash = 4;
   string media_type = 5;
   google.protobuf.Timestamp modified_at = 6;
+  string folder_id = 7;
 }
 
 message UploadFileResponse {
@@ -54,15 +59,50 @@ message DriveEntry {
   string media_type = 5;
   uint64 revision = 6;
   google.protobuf.Timestamp modified_at = 7;
+  string folder_id = 8;
 }
 
 message AddFolderRequest {
-  // An empty parent_id adds the folder directly below the user's drive root.
-  string parent_id = 1;
+  reserved 1;
+
   string name = 2;
   google.protobuf.Timestamp modified_at = 3;
 }
 
 message AddFolderResponse {
+  reserved 1;
+
+  Folder folder = 2;
+}
+
+message AddDirectoryRequest {
+  string folder_id = 1;
+
+  // An empty parent_id adds the directory directly below the folder root.
+  string parent_id = 2;
+
+  string name = 3;
+  google.protobuf.Timestamp modified_at = 4;
+}
+
+message AddDirectoryResponse {
   DriveEntry entry = 1;
 }
+
+message ListDirectoryRequest {
+  string folder_id = 1;
+
+  // Slash-separated path relative to the synchronization root. Empty lists
+  // entries directly below the root.
+  string relative_path = 2;
+}
+
+message ListDirectoryResponse {
+  repeated DriveEntry entries = 1;
+}
+
+message DeleteFolderRequest {
+  string folder_id = 1;
+}
+
+message DeleteFolderResponse {}

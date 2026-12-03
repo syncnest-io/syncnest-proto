@@ -5,9 +5,8 @@ Consumer repositories include it as a Git submodule and generate their own
 language bindings.
 
 ```text
-desktop/v1/auth/           Desktop authentication protocols
-desktop/v1/drive/          Desktop drive protocols
-web/v1/admin/              Web administration protocols
+desktop/v1/*.proto         Desktop protocols
+web/v1/*.proto             Web protocols
 ```
 
 Validate schema changes with:

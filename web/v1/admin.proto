@@ -2,7 +2,7 @@ syntax = "proto3";
 
 // SyncNest web administration API version 1.
 
-package syncnest.web.v1.admin;
+package syncnest.web.v1;
 
 import "google/protobuf/timestamp.proto";
 
