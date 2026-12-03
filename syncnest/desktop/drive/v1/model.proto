@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package syncnest.desktop.drive.v1;
+
+// Folder is the shared representation of a folder in a drive.
+message Folder {
+  // Unique folder ID.
+  string id = 1;
+
+  // Display name of the folder.
+  string name = 2;
+
+  // Parent folder ID. Empty for a folder directly under the root.
+  string parent_id = 3;
+}
