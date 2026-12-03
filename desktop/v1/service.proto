@@ -115,6 +115,7 @@ message ListDirectoryResponse {
 
 message DeleteFolderRequest {
   string folder_id = 1;
+  uint64 expected_revision = 2;
 }
 
 message DeleteFolderResponse {}

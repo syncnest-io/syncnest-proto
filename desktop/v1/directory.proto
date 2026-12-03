@@ -8,6 +8,9 @@ import "desktop/v1/model.proto";
 service DirectoryService {
   // ListFolders returns the folders directly under a parent folder.
   rpc ListFolders(ListFoldersRequest) returns (ListFoldersResponse);
+
+  // RenameFolder updates the shared display name of a synchronization root.
+  rpc RenameFolder(RenameFolderRequest) returns (RenameFolderResponse);
 }
 
 message ListFoldersRequest {
@@ -31,4 +34,14 @@ message ListFoldersResponse {
 
   // Token for the next page. Empty when there are no more folders.
   string next_page_token = 3;
+}
+
+message RenameFolderRequest {
+  string folder_id = 1;
+  string name = 2;
+  uint64 expected_revision = 3;
+}
+
+message RenameFolderResponse {
+  Folder folder = 1;
 }
