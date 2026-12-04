@@ -13,6 +13,7 @@ service DesktopService {
   rpc ListDirectory(ListDirectoryRequest) returns (ListDirectoryResponse);
   rpc DeleteFolder(DeleteFolderRequest) returns (DeleteFolderResponse);
   rpc UploadFile(stream UploadFileRequest) returns (UploadFileResponse);
+  rpc DownloadFile(DownloadFileRequest) returns (stream DownloadFileResponse);
 }
 
 message PingRequest {
@@ -57,6 +58,22 @@ message UploadFileMetadata {
 
 message UploadFileResponse {
   DriveEntry entry = 1;
+}
+
+message DownloadFileRequest {
+  string folder_id = 1;
+
+  // Slash-separated file path relative to the synchronization root.
+  string relative_path = 2;
+}
+
+message DownloadFileResponse {
+  // The first message contains metadata. All following messages contain file
+  // chunks in order.
+  oneof payload {
+    DriveEntry metadata = 1;
+    bytes chunk = 2;
+  }
 }
 
 message DriveEntry {
