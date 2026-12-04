@@ -12,8 +12,10 @@ service DesktopService {
   rpc AddDirectory(AddDirectoryRequest) returns (AddDirectoryResponse);
   rpc ListDirectory(ListDirectoryRequest) returns (ListDirectoryResponse);
   rpc DeleteFolder(DeleteFolderRequest) returns (DeleteFolderResponse);
-  rpc UploadFile(stream UploadFileRequest) returns (UploadFileResponse);
-  rpc DownloadFile(DownloadFileRequest) returns (stream DownloadFileResponse);
+  rpc PrepareUpload(PrepareUploadRequest) returns (PrepareUploadResponse);
+  rpc CompleteUpload(CompleteUploadRequest) returns (CompleteUploadResponse);
+  rpc AbortUpload(AbortUploadRequest) returns (AbortUploadResponse);
+  rpc PrepareDownload(PrepareDownloadRequest) returns (PrepareDownloadResponse);
 }
 
 message PingRequest {
@@ -26,16 +28,7 @@ message PingResponse {
   google.protobuf.Timestamp server_time = 3;
 }
 
-message UploadFileRequest {
-  // The first message must contain metadata. All following messages contain
-  // file chunks in order.
-  oneof payload {
-    UploadFileMetadata metadata = 1;
-    bytes chunk = 2;
-  }
-}
-
-message UploadFileMetadata {
+message PrepareUploadRequest {
   // An empty parent_id uploads directly below the user's drive root.
   string parent_id = 1;
   string name = 2;
@@ -56,24 +49,37 @@ message UploadFileMetadata {
   string expected_content_hash = 10;
 }
 
-message UploadFileResponse {
+message PrepareUploadResponse {
+  string upload_id = 1;
+  string upload_url = 2;
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+message CompleteUploadRequest {
+  string upload_id = 1;
+}
+
+message CompleteUploadResponse {
   DriveEntry entry = 1;
 }
 
-message DownloadFileRequest {
+message AbortUploadRequest {
+  string upload_id = 1;
+}
+
+message AbortUploadResponse {}
+
+message PrepareDownloadRequest {
   string folder_id = 1;
 
   // Slash-separated file path relative to the synchronization root.
   string relative_path = 2;
 }
 
-message DownloadFileResponse {
-  // The first message contains metadata. All following messages contain file
-  // chunks in order.
-  oneof payload {
-    DriveEntry metadata = 1;
-    bytes chunk = 2;
-  }
+message PrepareDownloadResponse {
+  DriveEntry entry = 1;
+  string download_url = 2;
+  google.protobuf.Timestamp expires_at = 3;
 }
 
 message DriveEntry {
