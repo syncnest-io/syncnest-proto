@@ -9,6 +9,7 @@ service DesktopAuthService {
   rpc Login(DesktopAuthServiceLoginRequest) returns (DesktopAuthServiceLoginResponse);
   rpc RefreshToken(DesktopAuthServiceRefreshTokenRequest) returns (DesktopAuthServiceRefreshTokenResponse);
   rpc GetCurrentUser(DesktopAuthServiceGetCurrentUserRequest) returns (DesktopAuthServiceGetCurrentUserResponse);
+  rpc ChangePassword(DesktopAuthServiceChangePasswordRequest) returns (DesktopAuthServiceChangePasswordResponse);
   rpc Logout(DesktopAuthServiceLogoutRequest) returns (DesktopAuthServiceLogoutResponse);
 }
 
@@ -47,6 +48,19 @@ message DesktopAuthServiceGetCurrentUserRequest {}
 
 message DesktopAuthServiceGetCurrentUserResponse {
   DesktopUser user = 1;
+}
+
+message DesktopAuthServiceChangePasswordRequest {
+  string current_password = 1;
+  string new_password = 2;
+}
+
+message DesktopAuthServiceChangePasswordResponse {
+  DesktopUser user = 1;
+  string access_token = 2;
+  string refresh_token = 3;
+  google.protobuf.Timestamp access_token_expires_at = 4;
+  google.protobuf.Timestamp refresh_token_expires_at = 5;
 }
 
 message DesktopAuthServiceLogoutRequest {
