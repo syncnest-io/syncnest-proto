@@ -13,6 +13,8 @@ service AdminService {
   rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
   rpc GetCurrentUser(GetCurrentUserRequest) returns (GetCurrentUserResponse);
   rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
   rpc ListUserFolders(ListUserFoldersRequest) returns (ListUserFoldersResponse);
   rpc Logout(LogoutRequest) returns (LogoutResponse);
 }
@@ -30,6 +32,7 @@ message User {
   string username = 2;
   string display_name = 3;
   string role = 4;
+  string status = 5;
 }
 
 message LoginRequest {
@@ -76,6 +79,30 @@ message UserSummary {
 
 message ListUsersResponse {
   repeated UserSummary users = 1;
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string password = 2;
+  string display_name = 3;
+  string role = 4;
+}
+
+message CreateUserResponse {
+  User user = 1;
+}
+
+message UpdateUserRequest {
+  string user_id = 1;
+  string display_name = 2;
+  string role = 3;
+  string status = 4;
+  // An empty password keeps the current password unchanged.
+  string password = 5;
+}
+
+message UpdateUserResponse {
+  User user = 1;
 }
 
 message ListUserFoldersRequest {
