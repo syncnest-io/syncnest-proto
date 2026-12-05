@@ -11,6 +11,7 @@ service DesktopService {
   rpc AddFolder(AddFolderRequest) returns (AddFolderResponse);
   rpc AddDirectory(AddDirectoryRequest) returns (AddDirectoryResponse);
   rpc ListDirectory(ListDirectoryRequest) returns (ListDirectoryResponse);
+  rpc DeleteEntry(DeleteEntryRequest) returns (DeleteEntryResponse);
   rpc DeleteFolder(DeleteFolderRequest) returns (DeleteFolderResponse);
   rpc PrepareUpload(PrepareUploadRequest) returns (PrepareUploadResponse);
   rpc CompleteUpload(CompleteUploadRequest) returns (CompleteUploadResponse);
@@ -51,6 +52,8 @@ message PrepareUploadRequest {
 
 message PrepareUploadResponse {
   string upload_id = 1;
+  // Relative HTTP URL on the desktop endpoint. The request body is the raw
+  // file content and must include the same bearer token used for RPC calls.
   string upload_url = 2;
   google.protobuf.Timestamp expires_at = 3;
 }
@@ -78,6 +81,8 @@ message PrepareDownloadRequest {
 
 message PrepareDownloadResponse {
   DriveEntry entry = 1;
+  // Relative, signed HTTP URL. The download request must also include the
+  // current bearer token.
   string download_url = 2;
   google.protobuf.Timestamp expires_at = 3;
 }
@@ -135,6 +140,14 @@ message ListDirectoryRequest {
 message ListDirectoryResponse {
   repeated DriveEntry entries = 1;
 }
+
+message DeleteEntryRequest {
+  string folder_id = 1;
+  string entry_id = 2;
+  uint64 expected_revision = 3;
+}
+
+message DeleteEntryResponse {}
 
 message DeleteFolderRequest {
   string folder_id = 1;
