@@ -11,6 +11,7 @@ service DesktopService {
   rpc AddFolder(AddFolderRequest) returns (AddFolderResponse);
   rpc AddDirectory(AddDirectoryRequest) returns (AddDirectoryResponse);
   rpc ListDirectory(ListDirectoryRequest) returns (ListDirectoryResponse);
+  rpc ListEntryChanges(ListEntryChangesRequest) returns (ListEntryChangesResponse);
   rpc DeleteEntry(DeleteEntryRequest) returns (DeleteEntryResponse);
   rpc DeleteFolder(DeleteFolderRequest) returns (DeleteFolderResponse);
   rpc PrepareUpload(PrepareUploadRequest) returns (PrepareUploadResponse);
@@ -139,6 +140,37 @@ message ListDirectoryRequest {
 
 message ListDirectoryResponse {
   repeated DriveEntry entries = 1;
+}
+
+// EntryChange is an immutable folder change-log record. Deletion records are
+// retained after the live DriveEntry has been removed so offline clients can
+// distinguish a remote deletion from an incomplete directory listing.
+message EntryChange {
+  uint64 sequence = 1;
+  string entry_id = 2;
+  string relative_path = 3;
+  // Currently "deleted". The string form leaves room for future change kinds
+  // without making older clients reject the response.
+  string kind = 4;
+  // "file" or "directory".
+  string entry_kind = 5;
+  uint64 revision = 6;
+  google.protobuf.Timestamp changed_at = 7;
+}
+
+message ListEntryChangesRequest {
+  string folder_id = 1;
+  // Return records whose sequence is greater than this cursor.
+  uint64 after_sequence = 2;
+  // Zero uses the server default. The server may cap large values.
+  uint32 page_size = 3;
+}
+
+message ListEntryChangesResponse {
+  repeated EntryChange changes = 1;
+  // Cursor to persist after all returned records have been applied locally.
+  uint64 next_sequence = 2;
+  bool has_more = 3;
 }
 
 message DeleteEntryRequest {
