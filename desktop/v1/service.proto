@@ -18,6 +18,8 @@ service DesktopService {
   rpc CompleteUpload(CompleteUploadRequest) returns (CompleteUploadResponse);
   rpc AbortUpload(AbortUploadRequest) returns (AbortUploadResponse);
   rpc PrepareDownload(PrepareDownloadRequest) returns (PrepareDownloadResponse);
+  rpc PutBlobVariant(PutBlobVariantRequest) returns (PutBlobVariantResponse);
+  rpc GetBlobVariant(GetBlobVariantRequest) returns (GetBlobVariantResponse);
 }
 
 message PingRequest {
@@ -86,6 +88,38 @@ message PrepareDownloadResponse {
   // current bearer token.
   string download_url = 2;
   google.protobuf.Timestamp expires_at = 3;
+}
+
+message PutBlobVariantRequest {
+  string entry_id = 1;
+  uint64 entry_revision = 2;
+  string variant = 3;
+  bytes content = 4;
+  string content_hash = 5;
+  string media_type = 6;
+  uint32 width = 7;
+  uint32 height = 8;
+}
+
+message PutBlobVariantResponse {
+  string variant = 1;
+  string media_type = 2;
+  uint32 width = 3;
+  uint32 height = 4;
+}
+
+message GetBlobVariantRequest {
+  string folder_id = 1;
+  string relative_path = 2;
+  string variant = 3;
+}
+
+message GetBlobVariantResponse {
+  bytes content = 1;
+  string variant = 2;
+  string media_type = 3;
+  uint32 width = 4;
+  uint32 height = 5;
 }
 
 message DriveEntry {
