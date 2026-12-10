@@ -59,6 +59,9 @@ message PrepareUploadResponse {
   // file content and must include the same bearer token used for RPC calls.
   string upload_url = 2;
   google.protobuf.Timestamp expires_at = 3;
+  // True when the server already has the requested content and the client
+  // should skip the HTTP PUT and only complete the upload session.
+  bool upload_skipped = 4;
 }
 
 message CompleteUploadRequest {
