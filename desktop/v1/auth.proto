@@ -10,6 +10,9 @@ service DesktopAuthService {
   rpc RefreshToken(DesktopAuthServiceRefreshTokenRequest) returns (DesktopAuthServiceRefreshTokenResponse);
   rpc GetCurrentUser(DesktopAuthServiceGetCurrentUserRequest) returns (DesktopAuthServiceGetCurrentUserResponse);
   rpc ChangePassword(DesktopAuthServiceChangePasswordRequest) returns (DesktopAuthServiceChangePasswordResponse);
+  rpc ListSessions(DesktopAuthServiceListSessionsRequest) returns (DesktopAuthServiceListSessionsResponse);
+  rpc RevokeSession(DesktopAuthServiceRevokeSessionRequest) returns (DesktopAuthServiceRevokeSessionResponse);
+  rpc RevokeOtherSessions(DesktopAuthServiceRevokeOtherSessionsRequest) returns (DesktopAuthServiceRevokeOtherSessionsResponse);
   rpc Logout(DesktopAuthServiceLogoutRequest) returns (DesktopAuthServiceLogoutResponse);
 }
 
@@ -20,9 +23,23 @@ message DesktopUser {
   string role = 4;
 }
 
+message DesktopSession {
+  string id = 1;
+  string device_name = 2;
+  string platform = 3;
+  string app_version = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp last_seen_at = 6;
+  google.protobuf.Timestamp expires_at = 7;
+  bool current = 8;
+}
+
 message DesktopAuthServiceLoginRequest {
   string username = 1;
   string password = 2;
+  string device_name = 3;
+  string platform = 4;
+  string app_version = 5;
 }
 
 message DesktopAuthServiceLoginResponse {
@@ -61,6 +78,27 @@ message DesktopAuthServiceChangePasswordResponse {
   string refresh_token = 3;
   google.protobuf.Timestamp access_token_expires_at = 4;
   google.protobuf.Timestamp refresh_token_expires_at = 5;
+}
+
+message DesktopAuthServiceListSessionsRequest {}
+
+message DesktopAuthServiceListSessionsResponse {
+  repeated DesktopSession sessions = 1;
+}
+
+message DesktopAuthServiceRevokeSessionRequest {
+  string session_id = 1;
+}
+
+message DesktopAuthServiceRevokeSessionResponse {}
+
+message DesktopAuthServiceRevokeOtherSessionsRequest {}
+
+message DesktopAuthServiceRevokeOtherSessionsResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  google.protobuf.Timestamp access_token_expires_at = 3;
+  google.protobuf.Timestamp refresh_token_expires_at = 4;
 }
 
 message DesktopAuthServiceLogoutRequest {
