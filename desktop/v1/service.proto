@@ -12,6 +12,8 @@ service DesktopService {
   rpc AddDirectory(AddDirectoryRequest) returns (AddDirectoryResponse);
   rpc ListDirectory(ListDirectoryRequest) returns (ListDirectoryResponse);
   rpc ListEntryChanges(ListEntryChangesRequest) returns (ListEntryChangesResponse);
+  rpc GetEntryChangeCursor(GetEntryChangeCursorRequest) returns (GetEntryChangeCursorResponse);
+  rpc MoveEntry(MoveEntryRequest) returns (MoveEntryResponse);
   rpc DeleteEntry(DeleteEntryRequest) returns (DeleteEntryResponse);
   rpc DeleteFolder(DeleteFolderRequest) returns (DeleteFolderResponse);
   rpc PrepareUpload(PrepareUploadRequest) returns (PrepareUploadResponse);
@@ -184,20 +186,33 @@ message ListDirectoryResponse {
   repeated DriveEntry entries = 1;
 }
 
-// EntryChange is an immutable folder change-log record. Deletion records are
-// retained after the live DriveEntry has been removed so offline clients can
-// distinguish a remote deletion from an incomplete directory listing.
+// EntryChange is an immutable folder change-log record. Records are retained
+// after the live DriveEntry has been removed or renamed so offline clients can
+// replay every mutation from their stored cursor.
 message EntryChange {
   uint64 sequence = 1;
   string entry_id = 2;
+  // Path after the change was applied.
   string relative_path = 3;
-  // Currently "deleted". The string form leaves room for future change kinds
-  // without making older clients reject the response.
+  // "created", "updated", "moved", or "deleted". The string form leaves room
+  // for future change kinds without making older clients reject the response.
   string kind = 4;
   // "file" or "directory".
   string entry_kind = 5;
   uint64 revision = 6;
   google.protobuf.Timestamp changed_at = 7;
+  // Source path for "moved" records; empty for every other kind.
+  string previous_relative_path = 8;
+}
+
+message GetEntryChangeCursorRequest {
+  string folder_id = 1;
+}
+
+message GetEntryChangeCursorResponse {
+  // Latest sequence currently visible for this folder. A client that has just
+  // established a full baseline persists this value before consuming changes.
+  uint64 sequence = 1;
 }
 
 message ListEntryChangesRequest {
@@ -213,6 +228,19 @@ message ListEntryChangesResponse {
   // Cursor to persist after all returned records have been applied locally.
   uint64 next_sequence = 2;
   bool has_more = 3;
+}
+
+message MoveEntryRequest {
+  string folder_id = 1;
+  string entry_id = 2;
+  uint64 expected_revision = 3;
+  // Zero keeps the entry directly below the folder root.
+  string parent_id = 4;
+  string name = 5;
+}
+
+message MoveEntryResponse {
+  DriveEntry entry = 1;
 }
 
 message DeleteEntryRequest {
