@@ -14,6 +14,10 @@ service DesktopAuthService {
   rpc RevokeSession(DesktopAuthServiceRevokeSessionRequest) returns (DesktopAuthServiceRevokeSessionResponse);
   rpc RevokeOtherSessions(DesktopAuthServiceRevokeOtherSessionsRequest) returns (DesktopAuthServiceRevokeOtherSessionsResponse);
   rpc Logout(DesktopAuthServiceLogoutRequest) returns (DesktopAuthServiceLogoutResponse);
+  rpc BeginDevicePairing(BeginDevicePairingRequest) returns (BeginDevicePairingResponse);
+  rpc GetDevicePairing(GetDevicePairingRequest) returns (GetDevicePairingResponse);
+  rpc ApproveDevicePairing(ApproveDevicePairingRequest) returns (ApproveDevicePairingResponse);
+  rpc CompleteDevicePairing(CompleteDevicePairingRequest) returns (CompleteDevicePairingResponse);
 }
 
 message DesktopUser {
@@ -40,6 +44,8 @@ message DesktopAuthServiceLoginRequest {
   string device_name = 3;
   string platform = 4;
   string app_version = 5;
+  bytes device_encryption_public_key = 6;
+  bytes device_signing_public_key = 7;
 }
 
 message DesktopAuthServiceLoginResponse {
@@ -106,3 +112,46 @@ message DesktopAuthServiceLogoutRequest {
 }
 
 message DesktopAuthServiceLogoutResponse {}
+
+message BeginDevicePairingRequest {
+  bytes device_encryption_public_key = 1;
+  bytes device_signing_public_key = 2;
+  string device_name = 3;
+}
+
+message BeginDevicePairingResponse {
+  string pairing_id = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+message GetDevicePairingRequest {
+  string pairing_id = 1;
+}
+
+message GetDevicePairingResponse {
+  bytes target_encryption_public_key = 1;
+  string target_device_name = 2;
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+message ApproveDevicePairingRequest {
+  string pairing_id = 1;
+  bytes encrypted_bundle = 2;
+  bytes source_signature = 3;
+  bytes source_encryption_public_key = 4;
+  bytes source_signing_public_key = 5;
+}
+
+message ApproveDevicePairingResponse {}
+
+message CompleteDevicePairingRequest {
+  string pairing_id = 1;
+}
+
+message CompleteDevicePairingResponse {
+  bytes encrypted_bundle = 1;
+  bytes source_signing_public_key = 2;
+  bytes source_signature = 3;
+  string source_device_name = 4;
+  google.protobuf.Timestamp expires_at = 5;
+}

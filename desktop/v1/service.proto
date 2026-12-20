@@ -22,6 +22,7 @@ service DesktopService {
   rpc PrepareDownload(PrepareDownloadRequest) returns (PrepareDownloadResponse);
   rpc PutBlobVariant(PutBlobVariantRequest) returns (PutBlobVariantResponse);
   rpc GetBlobVariant(GetBlobVariantRequest) returns (GetBlobVariantResponse);
+  rpc RotateFolderKey(RotateFolderKeyRequest) returns (RotateFolderKeyResponse);
 }
 
 message PingRequest {
@@ -134,6 +135,16 @@ message GetBlobVariantResponse {
   string media_type = 3;
   uint32 width = 4;
   uint32 height = 5;
+}
+
+message RotateFolderKeyRequest {
+  string folder_id = 1;
+  uint64 expected_revision = 2;
+  bytes key_envelope = 3;
+}
+
+message RotateFolderKeyResponse {
+  Folder folder = 1;
 }
 
 message DriveEntry {
