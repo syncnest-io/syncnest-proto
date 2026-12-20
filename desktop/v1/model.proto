@@ -18,4 +18,6 @@ message Folder {
 
   uint64 revision = 4;
   google.protobuf.Timestamp modified_at = 5;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  bytes key_envelope = 6;
 }

@@ -53,6 +53,8 @@ message PrepareUploadRequest {
   string expected_entry_id = 9;
   // SHA-256 recorded at the same synchronization baseline.
   string expected_content_hash = 10;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  bytes encrypted_metadata = 11;
 }
 
 message PrepareUploadResponse {
@@ -109,6 +111,8 @@ message PutBlobVariantRequest {
   string media_type = 6;
   uint32 width = 7;
   uint32 height = 8;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  uint32 encryption_version = 9;
 }
 
 message PutBlobVariantResponse {
@@ -145,6 +149,8 @@ message DriveEntry {
   string content_hash = 9;
   // "file" or "directory".
   string kind = 10;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  bytes encrypted_metadata = 11;
 }
 
 message AddFolderRequest {
@@ -152,6 +158,8 @@ message AddFolderRequest {
 
   string name = 2;
   google.protobuf.Timestamp modified_at = 3;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  bytes key_envelope = 4;
 }
 
 message AddFolderResponse {
@@ -168,6 +176,8 @@ message AddDirectoryRequest {
 
   string name = 3;
   google.protobuf.Timestamp modified_at = 4;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  uint32 encryption_version = 5;
 }
 
 message AddDirectoryResponse {
@@ -237,6 +247,8 @@ message MoveEntryRequest {
   // Zero keeps the entry directly below the folder root.
   string parent_id = 4;
   string name = 5;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  uint32 encryption_version = 6;
 }
 
 message MoveEntryResponse {
@@ -247,6 +259,8 @@ message DeleteEntryRequest {
   string folder_id = 1;
   string entry_id = 2;
   uint64 expected_revision = 3;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  uint32 encryption_version = 4;
 }
 
 message DeleteEntryResponse {}
@@ -254,6 +268,8 @@ message DeleteEntryResponse {}
 message DeleteFolderRequest {
   string folder_id = 1;
   uint64 expected_revision = 2;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  uint32 encryption_version = 3;
 }
 
 message DeleteFolderResponse {}

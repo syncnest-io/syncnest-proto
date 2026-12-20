@@ -23,6 +23,8 @@ message ListFoldersRequest {
 
   // The token returned by a previous ListFolders call.
   string page_token = 3;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  uint32 encryption_version = 4;
 }
 
 message ListFoldersResponse {
@@ -34,12 +36,16 @@ message ListFoldersResponse {
 
   // Token for the next page. Empty when there are no more folders.
   string next_page_token = 3;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  uint32 encryption_version = 4;
 }
 
 message RenameFolderRequest {
   string folder_id = 1;
   string name = 2;
   uint64 expected_revision = 3;
+  // E2EE v1. Empty or zero for legacy plaintext synchronization.
+  uint32 encryption_version = 4;
 }
 
 message RenameFolderResponse {
